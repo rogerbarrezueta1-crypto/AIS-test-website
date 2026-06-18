@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RC Home Improvement Contractors | Morris County, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Barlow',sans-serif;color:#0f1117;background:#fff;-webkit-font-smoothing:antialiased}
+
+:root{
+  --dark:#0f1117;
+  --blue:#1C57B3;
+  --blue-light:#2865C0;
+  --silver:#9EA3B0;
+  --bg-alt:#f2f4f8;
+  --white:#FFFFFF;
+  --border:#dde2ea;
+  --text:#0f1117;
+  --text-2:#5a6272;
+  --max:1200px;
+}
+
+/* UTILS */
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* BUTTONS */
+.btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:var(--blue-light);border-color:var(--blue-light);transform:translateY(-1px)}
+.btn-blue:active{transform:translateY(0)}
+.btn-dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn-dark:hover{background:#1a1f2e;transform:translateY(-1px)}
+.btn-outline-white{background:transparent;color:#fff;border-color:#fff}
+.btn-outline-white:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn-outline-white:active{transform:translateY(0)}
+.btn-outline-blue{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-outline-blue:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* SECTION LABELS */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;display:block}
+.sec-tag-light{color:rgba(255,255,255,.6)}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:transparent;transition:background .3s,box-shadow .3s}
+#nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.nav-logo img{height:48px;width:auto}
+.nav-logo-text{line-height:1.2}
+.nav-logo-text span:first-child{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.nav-logo-text span:last-child{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#nav.scrolled .nav-logo-text span:first-child{color:var(--dark)}
+#nav.scrolled .nav-logo-text span:last-child{color:rgba(0,0,0,.4)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,.88);font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:#fff}
+#nav.scrolled .nav-links a{color:rgba(0,0,0,.6)}
+#nav.scrolled .nav-links a:hover{color:var(--dark)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-phone{color:rgba(255,255,255,.88);font-weight:600;font-size:14px;text-decoration:none;transition:color .15s;font-family:'Barlow',sans-serif}
+.nav-phone:hover{color:#fff}
+#nav.scrolled .nav-phone{color:rgba(0,0,0,.6)}
+#nav.scrolled .nav-phone:hover{color:var(--dark)}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff}
+#nav.scrolled .nav-ham{color:var(--dark)}
+#mob-nav{display:none;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:16px 24px 20px}
+#mob-nav a{display:block;color:rgba(0,0,0,.65);font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+#mob-nav a:last-child{border-bottom:none}
+#mob-nav .btn{display:block;text-align:center;margin-top:12px}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;background:linear-gradient(180deg,#111 0%,#f2f4f8 100%);overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;z-index:0}
+.hero-bg-img img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:1;filter:brightness(1.05) saturate(1.18)}
+.hero-bg-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.28) 70%,rgba(242,244,248,.6) 90%,#f2f4f8 100%)}
+.hero-content{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:64px 24px 0;width:100%;text-align:center}
+.hero-search{display:flex;max-width:620px;margin:0 auto 60px;gap:0}
+.hero-search input{flex:1;padding:17px 22px;font-family:'Barlow',sans-serif;font-size:15px;border:none;background:#fff;color:#333;outline:none}
+.hero-search input::placeholder{color:#aaa}
+.hero-search button{padding:17px 28px;background:var(--blue);color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s}
+.hero-search button:hover{background:var(--blue-light)}
+.hero-eyebrow{font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);margin-bottom:20px}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(42px,6vw,80px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.85);margin-bottom:64px;line-height:1.7;font-family:'Barlow',sans-serif;font-weight:400;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:3px solid var(--blue);max-width:var(--max);margin:0 auto}
+.hero-step{padding:32px 28px;border-right:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;gap:16px}
+.hero-step:last-child{border-right:none}
+.step-icon{width:42px;height:42px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-icon svg{width:22px;height:22px}
+.step-body{}
+.step-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.step-desc{font-size:14px;color:rgba(255,255,255,.82);line-height:1.65;font-family:'Barlow',sans-serif}
+
+/* CONVENIENCE SECTION */
+#convenience{background:var(--bg-alt);padding:100px 24px}
+.convenience-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.conv-left .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(36px,4vw,56px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.conv-right p{font-size:17px;line-height:1.8;color:var(--text-2);margin-bottom:20px;font-family:'Barlow',sans-serif}
+.conv-right p:last-child{margin-bottom:0}
+
+/* WHY CHOOSE */
+#why{background:#fff;padding:100px 24px}
+.why-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-left .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(36px,4vw,60px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px}
+.why-left p{font-size:17px;color:var(--text-2);line-height:1.8;margin-bottom:32px;font-family:'Barlow',sans-serif}
+.why-right{display:flex;flex-direction:column;gap:16px}
+.why-feat{background:#fff;border:1px solid var(--border);padding:24px;display:flex;align-items:flex-start;gap:16px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.why-feat:hover{border-color:var(--blue);box-shadow:0 4px 20px rgba(28,87,179,.1);transform:translateY(-2px)}
+.feat-icon{width:40px;height:40px;background:rgba(28,87,179,.08);border:1px solid rgba(28,87,179,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-icon svg{stroke:var(--blue)}
+.feat-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;color:var(--dark);margin-bottom:4px}
+.feat-desc{font-size:14px;color:var(--text-2);line-height:1.65;font-family:'Barlow',sans-serif}
+
+/* SERVICES */
+#services{background:var(--bg-alt);padding:100px 24px}
+.services-inner{max-width:var(--max);margin:0 auto}
+.sec-center{text-align:center;margin-bottom:48px}
+.sec-center .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,4vw,48px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.service-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:48px;flex-wrap:wrap}
+.stab{padding:10px 24px;background:transparent;border:2px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.stab.active,.stab:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.services-grid-top{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.services-grid-bot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.scard{background:#fff;border:1px solid var(--border);overflow:hidden;transition:box-shadow .25s,transform .25s,border-color .25s}
+.scard:hover{box-shadow:0 8px 40px rgba(28,87,179,.12);transform:translateY(-4px);border-color:var(--blue)}
+.scard-img{width:100%;height:200px;object-fit:cover;display:block}
+.scard-img-placeholder{width:100%;height:200px;background:linear-gradient(135deg,#e8edf5,#d8e0ee);display:flex;align-items:center;justify-content:center}
+.scard-img-placeholder svg{width:48px;height:48px;stroke:rgba(28,87,179,.35);opacity:.9}
+.scard-body{padding:24px}
+.scard-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:var(--dark);margin-bottom:8px}
+.scard-desc{font-size:14px;color:var(--text-2);line-height:1.65;margin-bottom:20px;font-family:'Barlow',sans-serif}
+.scard-link{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px;transition:color .15s,border-color .15s}
+.scard-link:hover{color:var(--blue-light);border-color:var(--blue-light)}
+
+/* GALLERY */
+#gallery{background:var(--dark);padding:100px 0}
+.gallery-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:center}
+.gallery-left .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,4vw,52px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px}
+.gallery-left p{font-size:16px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:32px;font-family:'Barlow',sans-serif}
+.gallery-right{position:relative}
+.gallery-track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery-item{aspect-ratio:4/3;overflow:hidden;background:rgba(255,255,255,.04)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-dots{display:flex;gap:8px;margin-top:20px;justify-content:center}
+.gdot{width:10px;height:10px;background:rgba(255,255,255,.22);border-radius:50%;cursor:pointer;transition:background .2s}
+.gdot.active{background:var(--blue)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg-alt);padding:100px 24px;border-top:1px solid var(--border)}
+.testi-inner{max-width:var(--max);margin:0 auto}
+.testi-header{text-align:center;margin-bottom:56px}
+.testi-header .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:#fff;border:1px solid var(--border);padding:32px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tcard:hover{border-color:var(--blue);box-shadow:0 8px 32px rgba(28,87,179,.1);transform:translateY(-4px)}
+.tcard-stars{color:#F59E0B;font-size:16px;letter-spacing:2px;margin-bottom:16px}
+.tcard-text{font-size:15px;color:var(--text-2);line-height:1.75;margin-bottom:24px;font-style:italic;font-family:'Barlow',sans-serif}
+.tcard-footer{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding-top:20px}
+.tcard-avatar{width:48px;height:48px;border-radius:50%;background:rgba(28,87,179,.1);border:2px solid rgba(28,87,179,.25);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--blue)}
+.tcard-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;color:var(--dark)}
+.tcard-loc{font-size:13px;color:var(--text-2);margin-top:2px;font-family:'Barlow',sans-serif}
+.testi-dots{display:flex;gap:8px;justify-content:center;margin-top:36px}
+.testi-dots span{width:10px;height:10px;background:var(--border);border-radius:50%;display:inline-block}
+.testi-dots span.active{background:var(--blue)}
+
+/* COST SECTION */
+#cost{background:var(--blue);padding:80px 24px}
+.cost-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cost-left .sec-tag{color:rgba(255,255,255,.7)}
+.cost-left .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em}
+.cost-right{flex-shrink:0}
+
+/* FAQ */
+#faq{background:#fff;padding:100px 24px}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:56px}
+.faq-header .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,46px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.faq-item{border:1px solid var(--border);margin-bottom:8px;background:#fff;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;transition:background .2s}
+.faq-q:hover{background:var(--bg-alt)}
+.faq-q-text{font-family:'Barlow',sans-serif;font-weight:600;font-size:16px;color:var(--dark);flex:1;line-height:1.4}
+.faq-icon{width:24px;height:24px;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
+.faq-icon svg{stroke:var(--dark);width:12px;height:12px;transition:transform .3s}
+.faq-item.open .faq-icon{background:var(--blue);border-color:var(--blue)}
+.faq-item.open .faq-icon svg{stroke:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.faq-a-inner{padding:0 24px 20px;font-size:15px;color:var(--text-2);line-height:1.75;font-family:'Barlow',sans-serif}
+.faq-item.open .faq-a{max-height:300px}
+
+/* FOOTER CTA */
+#footer-cta{position:relative;padding:100px 24px;overflow:hidden}
+.footer-cta-bg{position:absolute;inset:0;z-index:0}
+.footer-cta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.15;filter:grayscale(30%)}
+.footer-cta-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,12,22,.97),rgba(8,12,22,.97))}
+.footer-cta-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.fcta-left .big-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px}
+.fcta-left p{color:rgba(255,255,255,.55);font-size:16px;font-family:'Barlow',sans-serif}
+.fcta-right{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.fcta-phone{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;transition:color .15s}
+.fcta-phone:hover{color:var(--blue)}
+.fcta-phone svg{stroke:var(--blue)}
+
+/* FOOTER */
+#footer{background:var(--dark);padding:72px 24px 32px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:var(--max);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand img{height:44px;width:auto;margin-bottom:16px}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.4);line-height:1.75;max-width:260px;margin-bottom:20px;font-family:'Barlow',sans-serif}
+.footer-socials{display:flex;gap:10px}
+.fsoc{width:34px;height:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.fsoc:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(255,255,255,.42);font-size:14px;text-decoration:none;transition:color .15s;font-family:'Barlow',sans-serif}
+.footer-col ul li a:hover{color:#fff}
+.footer-col ul li span{color:rgba(255,255,255,.42);font-size:14px;display:flex;align-items:center;gap:8px;font-family:'Barlow',sans-serif}
+.footer-col ul li span svg{flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.3);font-family:'Barlow',sans-serif}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .convenience-inner,.why-inner,.gallery-inner,.footer-cta-inner{grid-template-columns:1fr;gap:40px}
+  .gallery-track{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .gallery-inner{padding:0 24px}
+  .footer-cta-inner{grid-template-columns:1fr}
+  .fcta-right{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:768px){
+  .nav-links,.nav-right .btn{display:none}
+  .nav-ham{display:block}
+  .hero-steps{grid-template-columns:1fr}
+  .hero-step{border-right:none;border-bottom:1px solid rgba(0,0,0,.08)}
+  .hero-step:last-child{border-bottom:none}
+  .services-grid-top,.services-grid-bot,.testi-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .cost-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .hero-search{flex-direction:column}
+  .hero-search input,.hero-search button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="brand_assets/829BCAD7-C695-4E1D-BFAF-261A61C3C650 (1).png" alt="RC Home Improvement">
+      <div class="nav-logo-text">
+        <span>RC Home Improvement</span>
+        <span>Contractors</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="#gallery">Our Work</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#footer-cta">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:9738764805" class="nav-phone">(973) 876-4805</a>
+      <a href="#footer-cta" class="btn btn-blue">Get a Free Quote</a>
+    </div>
+    <button class="nav-ham" aria-label="Menu" onclick="toggleNav()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mob-nav">
+    <a href="#services" onclick="toggleNav()">Services</a>
+    <a href="#why" onclick="toggleNav()">About</a>
+    <a href="#gallery" onclick="toggleNav()">Our Work</a>
+    <a href="#testimonials" onclick="toggleNav()">Reviews</a>
+    <a href="#faq" onclick="toggleNav()">FAQ</a>
+    <a href="#footer-cta" onclick="toggleNav()">Contact</a>
+    <a href="tel:9738764805" onclick="toggleNav()">(973) 876-4805</a>
+    <a href="#footer-cta" class="btn btn-blue" onclick="toggleNav()">Get a Free Quote</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-img">
+    <img src="PHOTO-2025-02-11-02-04-48+29.webp" alt="RC Home Improvement project site">
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Morris County, NJ &mdash; Licensed &amp; Insured</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Enter your address...">
+      <button type="button" onclick="document.getElementById('footer-cta').scrollIntoView({behavior:'smooth'})">Get a Free Quote</button>
+    </div>
+    <h1 class="hero-h1">Your Trusted Partner<br>In Construction</h1>
+    <p class="hero-sub">Getting your home improved has never been this easy.</p>
+  </div>
+  <div class="hero-steps">
+    <div class="hero-step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="15 17 20 12 15 7"/><line x1="20" y1="12" x2="8" y2="12"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-label">&#x2460; Click</div>
+        <p class="step-desc">Share your project details and address in seconds — no phone call required to get started.</p>
+      </div>
+    </div>
+    <div class="hero-step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-label">&#x2461; Quote</div>
+        <p class="step-desc">Get your custom, itemized quote fast — transparent pricing with zero hidden costs or surprises.</p>
+      </div>
+    </div>
+    <div class="hero-step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21V13h6v8"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-label">&#x2462; Build</div>
+        <p class="step-desc">We schedule your project and our expert crew delivers quality craftsmanship on time, every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHERE CONVENIENCE MEETS QUALITY ===== -->
+<section id="convenience">
+  <div class="convenience-inner">
+    <div class="conv-left">
+      <span class="sec-tag">Meet RC Home Improvement</span>
+      <h2 class="big-h">Where Convenience<br>Meets Quality</h2>
+    </div>
+    <div class="conv-right">
+      <p>RC Home Improvement Contractors is Morris County's trusted partner for roofing, siding, windows, and full home renovations. We've spent over 15 years delivering exceptional results for homeowners across New Jersey.</p>
+      <p>We believe getting your home improved shouldn't be stressful. That's why we've built a simple, transparent process — from your first quote to your final walkthrough — so you always know exactly what to expect.</p>
+      <p>Fully licensed and insured in New Jersey. Family-owned and operated. Built on trust, delivered with precision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY HOMEOWNERS CHOOSE RC ===== -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-left">
+      <span class="sec-tag">Home Transformation Redefined</span>
+      <h2 class="big-h">Why Homeowners<br>Choose RC Home<br>Improvement</h2>
+      <p>We've built a reputation across Morris County not just for quality work, but for how we treat every homeowner throughout the process — with honesty, respect, and expertise that gets the job done right.</p>
+      <a href="#footer-cta" class="btn btn-blue">Get a Quote</a>
+    </div>
+    <div class="why-right">
+      <div class="why-feat">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">Licensed &amp; Fully Insured</div>
+          <p class="feat-desc">We carry full liability and workers' compensation insurance in New Jersey — protecting your home and our crew on every job.</p>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">Transparent Pricing</div>
+          <p class="feat-desc">Detailed, itemized estimates with no hidden fees. You'll know exactly what everything costs before a single nail is driven.</p>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">On-Time, Every Time</div>
+          <p class="feat-desc">We respect your time. Our crews show up when scheduled and projects are completed on the agreed timeline — guaranteed.</p>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">5-Star Local Reputation</div>
+          <p class="feat-desc">Hundreds of satisfied Morris County homeowners. Our work speaks for itself — and so do our reviews.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-inner">
+    <div class="sec-center">
+      <span class="sec-tag">What We Offer</span>
+      <h2 class="big-h">Roofing &amp; Home Improvement Services</h2>
+    </div>
+    <div class="service-tabs">
+      <button class="stab active" onclick="filterServices('all',this)">All Services</button>
+      <button class="stab" onclick="filterServices('exterior',this)">Exterior</button>
+      <button class="stab" onclick="filterServices('interior',this)">Interior</button>
+    </div>
+    <div class="services-grid-bot">
+      <div class="scard" data-cat="exterior">
+        <div style="height:200px;overflow:hidden;"><img class="scard-img" src="Siding.jpeg" alt="Siding installation" style="transform:scale(1.3);height:100%;"></div>
+        <div class="scard-body">
+          <div class="scard-title">Siding</div>
+          <p class="scard-desc">Vinyl, fiber cement, and wood siding. Upgrade your home's curb appeal and protection with a professional exterior installation.</p>
+          <a href="siding.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+      <div class="scard" data-cat="exterior">
+        <img class="scard-img" src="Door.png" alt="Windows and doors">
+        <div class="scard-body">
+          <div class="scard-title">Windows &amp; Doors</div>
+          <p class="scard-desc">Energy-efficient window and door replacements. Improve comfort, reduce energy bills, and enhance your home's security and style.</p>
+          <a href="windows-doors.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+      <div class="scard" data-cat="interior">
+        <img class="scard-img" src="Spackle.png" alt="Walls and spackle">
+        <div class="scard-body">
+          <div class="scard-title">Walls &amp; Spackle</div>
+          <p class="scard-desc">Professional drywall repair, patching, and skim coating. From minor nail holes to full wall restorations — smooth, seamless finishes ready for paint.</p>
+          <a href="walls-spackle.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+      <div class="scard" data-cat="interior">
+        <img class="scard-img" src="Kitchen.jpeg" alt="Kitchen remodeling">
+        <div class="scard-body">
+          <div class="scard-title">Kitchen Remodeling</div>
+          <p class="scard-desc">Full kitchen renovations including custom cabinetry, countertops, flooring, and backsplash. Transform the heart of your home.</p>
+          <a href="kitchen-remodeling.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+      <div class="scard" data-cat="interior">
+        <img class="scard-img" src="bathroom.jpeg" alt="Bathroom remodeling">
+        <div class="scard-body">
+          <div class="scard-title">Bathroom Remodeling</div>
+          <p class="scard-desc">Complete bathroom renovations with quality tilework, vanities, walk-in showers, and modern fixtures — beautiful and functional.</p>
+          <a href="bathroom-remodeling.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+      <div class="scard" data-cat="interior">
+        <img class="scard-img" src="flooring.jpeg" alt="Flooring and painting">
+        <div class="scard-body">
+          <div class="scard-title">Flooring &amp; Painting</div>
+          <p class="scard-desc">Hardwood, laminate, tile, and LVP flooring installation. Interior and exterior painting with premium materials and thorough prep.</p>
+          <a href="flooring-painting.html" class="scard-link">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REAL HOMES GALLERY ===== -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-left">
+      <span class="sec-tag sec-tag-light">Our Portfolio</span>
+      <h2 class="big-h">Real Homes With Real Results You Can See</h2>
+      <p>Browse recent projects completed by our team across Morris County and surrounding areas. From full roof replacements to kitchen transformations — quality you can see.</p>
+      <a href="#footer-cta" class="btn btn-blue">Get a Free Quote</a>
+    </div>
+    <div class="gallery-right">
+      <div class="gallery-track">
+        <div class="gallery-item"><img src="https://placehold.co/400x300/0a0d14/111828?text=Roofing" alt="Roof replacement project"></div>
+        <div class="gallery-item"><img src="https://placehold.co/400x300/0c1018/0e1520?text=Siding" alt="Siding project"></div>
+        <div class="gallery-item"><img src="https://placehold.co/400x300/080c14/0d1220?text=Kitchen" alt="Kitchen remodel"></div>
+        <div class="gallery-item"><img src="https://placehold.co/400x300/0a0e18/101520?text=Windows" alt="Window replacement"></div>
+        <div class="gallery-item"><img src="https://placehold.co/400x300/080c12/0c1118?text=Bathroom" alt="Bathroom renovation"></div>
+        <div class="gallery-item"><img src="https://placehold.co/400x300/0a0d14/111828?text=Flooring" alt="Flooring installation"></div>
+      </div>
+      <div class="gallery-dots">
+        <span class="gdot active"></span>
+        <span class="gdot"></span>
+        <span class="gdot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-header">
+      <span class="sec-tag">Testimonials</span>
+      <h2 class="big-h">Trusted by Homeowners<br>Across the Area</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"RC Home Improvement completely transformed our kitchen. The team was professional, clean, and on time. The quality is outstanding — we've already referred them to three neighbors!"</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">MJ</div>
+          <div>
+            <div class="tcard-name">Maria Johnson</div>
+            <div class="tcard-loc">Parsippany, NJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"Had a full roof replacement done after storm damage. From estimate to completion in under a week. The crew was respectful and left our yard cleaner than they found it. Excellent work."</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">DT</div>
+          <div>
+            <div class="tcard-name">David Torres</div>
+            <div class="tcard-loc">Rockaway, NJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"Our master bathroom remodel came out absolutely beautiful. Incredible attention to detail at every step. RC is our go-to contractor — we're already planning our next project with them."</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">SL</div>
+          <div>
+            <div class="tcard-name">Sarah Lee</div>
+            <div class="tcard-loc">Denville, NJ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COST CTA ===== -->
+<section id="cost">
+  <div class="cost-inner">
+    <div class="cost-left">
+      <span class="sec-tag">Get Started</span>
+      <h2 class="big-h">See What Your Project<br>Could Cost Today</h2>
+    </div>
+    <div class="cost-right">
+      <a href="#footer-cta" class="btn btn-outline-white">Get a Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="sec-tag">Information For Your Questions</span>
+      <h2 class="big-h">Frequently Asked<br>Questions</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What areas do you service?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We primarily serve Morris County, NJ and all surrounding areas including Parsippany, Rockaway, Denville, Randolph, Morris Plains, Morristown, Madison, and more. Contact us to confirm your location.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How long does a typical project take?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Project timelines vary by scope. A roof replacement is typically completed in 1–2 days. Siding and window replacements take 3–5 days. Kitchen and bathroom remodels range from 2–4 weeks depending on complexity. We'll give you a clear timeline in your estimate.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Are you licensed and insured in New Jersey?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Yes. RC Home Improvement Contractors is fully licensed as a Home Improvement Contractor in New Jersey and carries comprehensive general liability and workers' compensation insurance. We're happy to provide proof of insurance upon request.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Does RC Home Improvement offer financing or payment plans?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Yes, we work with homeowners to find payment solutions that fit their budget. Contact us to discuss payment options and any available financing on qualifying projects.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What is covered under your workmanship warranty?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">All our projects come with a workmanship warranty. Roofing jobs typically include a manufacturer's material warranty in addition to our labor warranty. Specific terms are outlined in your project contract. We stand behind every job we do.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER CTA ===== -->
+<section id="footer-cta">
+  <div class="footer-cta-bg">
+    <img src="https://placehold.co/1920x600/0e1730/0e1730?text=+" alt="">
+  </div>
+  <div class="footer-cta-inner container">
+    <div class="fcta-left">
+      <span class="sec-tag">Get Your Free Quote</span>
+      <h2 class="big-h">Get Your Free Quote Online<br>or Call Us Today</h2>
+      <p>No pressure. No obligation. Just honest pricing from Morris County's most trusted home improvement team.</p>
+    </div>
+    <div class="fcta-right">
+      <a href="mailto:RC.HIC@HOTMAIL.COM" class="btn btn-blue" style="text-align:center">Get a Quote Online</a>
+      <a href="tel:9738764805" class="btn btn-outline-white fcta-phone">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        (973) 876-4805
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="brand_assets/829BCAD7-C695-4E1D-BFAF-261A61C3C650 (1).png" alt="RC Home Improvement">
+        <p>Morris County's trusted home improvement contractor. Licensed, insured, and committed to exceptional craftsmanship on every project.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="fsoc" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Roof Replacement</a></li>
+          <li><a href="#services">Roof Repair</a></li>
+          <li><a href="#services">Siding</a></li>
+          <li><a href="#services">Windows &amp; Doors</a></li>
+          <li><a href="kitchen-remodeling.html">Kitchen Remodeling</a></li>
+          <li><a href="bathroom-remodeling.html">Bathroom Remodeling</a></li>
+          <li><a href="flooring-painting.html">Flooring &amp; Painting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#footer-cta">Contact Us</a></li>
+          <li><a href="#footer-cta">Free Quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:9738764805" style="color:rgba(255,255,255,.42);text-decoration:none">(973) 876-4805</a></span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:RC.HIC@HOTMAIL.COM" style="color:rgba(255,255,255,.42);text-decoration:none">RC.HIC@HOTMAIL.COM</a></span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Morris County, NJ</span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat: 7AM – 6PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 RC Home Improvement Contractors. All rights reserved.</p>
+      <p>Licensed &amp; Insured &middot; Morris County, NJ</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);
+});
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+function filterServices(cat,btn){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.scard').forEach(card=>{
+    const show=cat==='all'||card.dataset.cat===cat;
+    card.style.display=show?'':'none';
+  });
+  const topCards=document.querySelectorAll('.services-grid-top .scard');
+  const botCards=document.querySelectorAll('.services-grid-bot .scard');
+  const topVis=[...topCards].some(c=>c.style.display!=='none');
+  const botVis=[...botCards].some(c=>c.style.display!=='none');
+  document.querySelector('.services-grid-top').style.display=topVis?'':'none';
+  document.querySelector('.services-grid-bot').style.display=botVis?'':'none';
+}
+</script>
+</body>
+</html>

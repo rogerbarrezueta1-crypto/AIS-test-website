@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Remodeling | RC Home Improvement Contractors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Barlow',sans-serif;color:#0f1117;background:#fff;-webkit-font-smoothing:antialiased}
+
+:root{
+  --dark:#0f1117;
+  --blue:#1C57B3;
+  --blue-light:#2865C0;
+  --bg-alt:#f2f4f8;
+  --border:#dde2ea;
+  --text-2:#5a6272;
+  --max:1200px;
+}
+
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+.btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 32px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:var(--blue-light);border-color:var(--blue-light);transform:translateY(-1px)}
+.btn-outline-white{background:transparent;color:#fff;border-color:#fff}
+.btn-outline-white:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;display:block}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:transparent;transition:background .3s,box-shadow .3s}
+#nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.nav-logo img{height:48px;width:auto}
+.nav-logo-text span:first-child{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.nav-logo-text span:last-child{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#nav.scrolled .nav-logo-text span:first-child{color:var(--dark)}
+#nav.scrolled .nav-logo-text span:last-child{color:rgba(0,0,0,.4)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,.88);font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:#fff}
+#nav.scrolled .nav-links a{color:rgba(0,0,0,.6)}
+#nav.scrolled .nav-links a:hover{color:var(--dark)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-phone{color:rgba(255,255,255,.88);font-weight:600;font-size:14px;text-decoration:none;transition:color .15s;font-family:'Barlow',sans-serif}
+.nav-phone:hover{color:#fff}
+#nav.scrolled .nav-phone{color:rgba(0,0,0,.6)}
+#nav.scrolled .nav-phone:hover{color:var(--dark)}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff}
+#nav.scrolled .nav-ham{color:var(--dark)}
+#mob-nav{display:none;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:16px 24px 20px}
+#mob-nav a{display:block;color:rgba(0,0,0,.65);font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+#mob-nav a:last-child{border-bottom:none}
+#mob-nav .btn{display:block;text-align:center;margin-top:12px}
+
+/* HERO */
+#hero{position:relative;min-height:72vh;display:flex;align-items:center;padding-top:80px;overflow:hidden;background:#0a0d14}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:1;filter:brightness(1.05) saturate(1.18)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.22) 60%,rgba(0,0,0,.04) 100%),linear-gradient(to top,#ffffff 0%,rgba(255,255,255,0) 38%)}
+.hero-content{position:relative;z-index:1;max-width:660px;padding:60px 24px 60px 48px}
+.hero-content .sec-tag{color:rgba(255,255,255,.65)}
+.hero-content h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(40px,5.5vw,72px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero-content p{font-size:17px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:32px;max-width:520px}
+.hero-badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.hero-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.hero-badge svg{stroke:#fff;flex-shrink:0}
+
+/* WHY SECTION */
+#why-invest{background:#fff;padding:100px 24px}
+.why-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.why-img{position:relative;overflow:hidden}
+.why-img img{width:100%;height:460px;object-fit:cover;display:block}
+.why-img-badge{position:absolute;bottom:24px;left:24px;background:var(--blue);padding:16px 22px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:#fff;line-height:1.1}
+.why-img-badge span{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;opacity:.8}
+.why-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,4vw,52px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px}
+.why-text p{font-size:16px;color:var(--text-2);line-height:1.8;margin-bottom:28px}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.why-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--dark);line-height:1.5}
+.why-list li::before{content:'';width:20px;height:20px;min-width:20px;background:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;margin-top:2px}
+
+/* SERVICES GRID */
+#services{background:var(--bg-alt);padding:100px 24px}
+.services-inner{max-width:var(--max);margin:0 auto}
+.services-header{text-align:center;margin-bottom:56px}
+.services-header h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px}
+.services-header p{font-size:16px;color:var(--text-2);max-width:560px;margin:0 auto;line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:#fff;border:1px solid var(--border);padding:28px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.service-card:hover{border-color:var(--blue);box-shadow:0 6px 28px rgba(28,87,179,.1);transform:translateY(-3px)}
+.service-icon{width:44px;height:44px;background:rgba(28,87,179,.08);border:1px solid rgba(28,87,179,.18);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.service-icon svg{stroke:var(--blue)}
+.service-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:var(--dark);margin-bottom:8px}
+.service-card p{font-size:14px;color:var(--text-2);line-height:1.65}
+
+/* FEATURE BAND */
+#feature{background:var(--dark);padding:100px 24px}
+.feature-inner{max-width:var(--max);margin:0 auto}
+.feature-header{text-align:center;margin-bottom:56px}
+.feature-header .sec-tag{color:rgba(255,255,255,.55)}
+.feature-header h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:32px;transition:border-color .2s,transform .2s}
+.feature-card:hover{border-color:rgba(28,87,179,.5);transform:translateY(-3px)}
+.feature-card-icon{width:48px;height:48px;background:rgba(28,87,179,.2);border:1px solid rgba(28,87,179,.35);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.feature-card-icon svg{stroke:var(--blue)}
+.feature-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.feature-card p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7}
+
+/* SIGNS SECTION */
+#signs{background:#fff;padding:100px 24px}
+.signs-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.signs-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px}
+.signs-text p{font-size:16px;color:var(--text-2);line-height:1.8;margin-bottom:16px}
+.signs-text p:last-of-type{margin-bottom:28px}
+.signs-list{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.signs-item{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--dark);font-weight:600}
+.signs-item::before{content:'';width:8px;height:8px;background:var(--blue);border-radius:50%;flex-shrink:0}
+.signs-img img{width:100%;height:420px;object-fit:cover;display:block}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg-alt);padding:100px 24px}
+.testi-inner{max-width:var(--max);margin:0 auto}
+.testi-header{text-align:center;margin-bottom:56px}
+.testi-header h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:#fff;border:1px solid var(--border);padding:32px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tcard:hover{border-color:var(--blue);box-shadow:0 8px 32px rgba(28,87,179,.1);transform:translateY(-4px)}
+.tcard-stars{color:#F59E0B;font-size:16px;letter-spacing:2px;margin-bottom:16px}
+.tcard-text{font-size:15px;color:var(--text-2);line-height:1.75;margin-bottom:24px;font-style:italic}
+.tcard-footer{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding-top:20px}
+.tcard-avatar{width:48px;height:48px;border-radius:50%;background:rgba(28,87,179,.1);border:2px solid rgba(28,87,179,.25);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--blue)}
+.tcard-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;color:var(--dark)}
+.tcard-loc{font-size:13px;color:var(--text-2);margin-top:2px}
+
+/* FAQ */
+#faq{background:#fff;padding:100px 24px}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:48px}
+.faq-header h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,46px);text-transform:uppercase;color:var(--dark);line-height:1.05;letter-spacing:-0.02em}
+.faq-item{border:1px solid var(--border);margin-bottom:8px;background:#fff;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;transition:background .2s}
+.faq-q:hover{background:var(--bg-alt)}
+.faq-q-text{font-family:'Barlow',sans-serif;font-weight:600;font-size:16px;color:var(--dark);flex:1;line-height:1.4}
+.faq-icon{width:24px;height:24px;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
+.faq-icon svg{stroke:var(--dark);width:12px;height:12px;transition:transform .3s}
+.faq-item.open .faq-icon{background:var(--blue);border-color:var(--blue)}
+.faq-item.open .faq-icon svg{stroke:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a-inner{padding:0 24px 20px;font-size:15px;color:var(--text-2);line-height:1.75}
+.faq-item.open .faq-a{max-height:300px}
+
+/* FOOTER CTA */
+#footer-cta{position:relative;padding:100px 24px;overflow:hidden}
+.fcta-bg{position:absolute;inset:0;z-index:0}
+.fcta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:1;filter:brightness(1.05) saturate(1.1)}
+.fcta-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.38) 60%,rgba(0,0,0,.18) 100%)}
+.fcta-content{position:relative;z-index:1;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.fcta-content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,4vw,56px);text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px}
+.fcta-content p{color:rgba(255,255,255,.6);font-size:16px}
+.fcta-right{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+
+/* FOOTER */
+#footer{background:var(--dark);padding:72px 24px 32px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:var(--max);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand img{height:44px;width:auto;margin-bottom:16px}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.4);line-height:1.75;max-width:260px;margin-bottom:20px}
+.footer-socials{display:flex;gap:10px}
+.fsoc{width:34px;height:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.fsoc:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(255,255,255,.42);font-size:14px;text-decoration:none;transition:color .15s}
+.footer-col ul li a:hover{color:#fff}
+.footer-col ul li span{color:rgba(255,255,255,.42);font-size:14px;display:flex;align-items:center;gap:8px}
+.footer-col ul li span svg{flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.3)}
+
+@media(max-width:960px){
+  .why-inner,.signs-inner,.fcta-content{grid-template-columns:1fr;gap:40px}
+  .services-grid,.feature-grid,.testi-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .fcta-content{grid-template-columns:1fr}
+  .fcta-right{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:768px){
+  .nav-links,.nav-right .btn{display:none}
+  .nav-ham{display:block}
+  .services-grid,.feature-grid,.testi-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .hero-content{padding:40px 24px}
+}
+._reveal{opacity:0;transform:translateY(52px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+._revealed{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="brand_assets/829BCAD7-C695-4E1D-BFAF-261A61C3C650 (1).png" alt="RC Home Improvement">
+      <div class="nav-logo-text">
+        <span>RC Home Improvement</span>
+        <span>Contractors</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#why">About</a>
+      <a href="index.html#gallery">Our Work</a>
+      <a href="index.html#testimonials">Reviews</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#footer-cta">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:9738764805" class="nav-phone">(973) 876-4805</a>
+      <a href="index.html#footer-cta" class="btn btn-blue">Get a Free Quote</a>
+    </div>
+    <button class="nav-ham" aria-label="Menu" onclick="toggleNav()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mob-nav">
+    <a href="index.html#services" onclick="toggleNav()">Services</a>
+    <a href="index.html#why" onclick="toggleNav()">About</a>
+    <a href="index.html#gallery" onclick="toggleNav()">Our Work</a>
+    <a href="index.html#testimonials" onclick="toggleNav()">Reviews</a>
+    <a href="index.html#faq" onclick="toggleNav()">FAQ</a>
+    <a href="index.html#footer-cta" onclick="toggleNav()">Contact</a>
+    <a href="tel:9738764805" onclick="toggleNav()">(973) 876-4805</a>
+    <a href="index.html#footer-cta" class="btn btn-blue" onclick="toggleNav()">Get a Free Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="wmremove-transformed (5).png" alt="Kitchen remodeling">
+  </div>
+  <div class="hero-content">
+    <span class="sec-tag">Kitchen Remodeling</span>
+    <h1>The Kitchen You've Always Wanted — Built To Last</h1>
+    <p>From custom cabinetry and countertops to flooring, backsplash, and full gut renovations — RC Home Improvement transforms the heart of your home.</p>
+    <a href="#footer-cta" class="btn btn-blue">Get a Free Estimate</a>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+        Licensed &amp; Insured
+      </div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Free Estimates
+      </div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Custom Craftsmanship
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY INVEST -->
+<section id="why-invest">
+  <div class="why-inner">
+    <div class="why-img">
+      <img src="Kitchen.jpeg" alt="Beautiful remodeled kitchen">
+      <div class="why-img-badge">15+<span>Years Experience</span></div>
+    </div>
+    <div class="why-text">
+      <span class="sec-tag">The Value of a Kitchen Remodel</span>
+      <h2>Why Invest In Your Kitchen?</h2>
+      <p>The kitchen is the most-used room in your home — and the one that makes or breaks its value. A thoughtful remodel not only transforms your daily life but consistently delivers one of the highest returns on investment of any home improvement project.</p>
+      <ul class="why-list">
+        <li>Up to 80% ROI — one of the best-returning renovations you can make</li>
+        <li>Modern layouts that improve workflow and make cooking a pleasure</li>
+        <li>Custom cabinetry and storage designed around how you actually live</li>
+        <li>New countertops and appliances that impress buyers and guests alike</li>
+        <li>Updated plumbing and electrical brought to current code standards</li>
+        <li>A space you'll be proud to show off every single day</li>
+      </ul>
+      <a href="#footer-cta" class="btn btn-blue">Get a Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <span class="sec-tag">What We Do</span>
+      <h2>Our Kitchen Remodeling Services</h2>
+      <p>Whether it's a cosmetic refresh or a complete gut renovation, we handle every aspect of your kitchen transformation from start to finish.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Custom Cabinetry</h3>
+        <p>Fully custom or semi-custom cabinets built and installed to your exact specifications — maximizing storage while elevating the look of your space.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </div>
+        <h3>Countertop Installation</h3>
+        <p>Granite, quartz, marble, butcher block, or laminate — we supply and install countertops that are beautiful, durable, and suited to your lifestyle.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3>Backsplash &amp; Tile</h3>
+        <p>Subway tile, mosaic, herringbone, or custom patterns — our tile work is precise, perfectly grouted, and designed to be the centerpiece of your kitchen.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Kitchen Flooring</h3>
+        <p>Hardwood, tile, luxury vinyl plank, or stone — we install flooring that holds up to daily kitchen traffic while looking stunning for years to come.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Plumbing &amp; Electrical</h3>
+        <p>Sink relocation, new fixtures, under-cabinet lighting, outlet upgrades — we coordinate all trades so your remodel runs smoothly from demo to finish.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Full Gut Renovations</h3>
+        <p>Complete tear-down and rebuild — new layout, new everything. We manage the entire project from permits to the final coat of paint, on time and on budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BAND -->
+<section id="feature">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <span class="sec-tag">Our Process</span>
+      <h2>How We Deliver<br>Your Dream Kitchen</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Design Consultation</h3>
+        <p>We start with a free in-home consultation to understand your vision, measure your space, and build a detailed scope of work with transparent pricing — no surprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Expert Installation</h3>
+        <p>Our experienced crew handles demolition, framing, cabinetry, countertops, tile, flooring, and fixtures — all coordinated so your project stays on schedule.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+        </div>
+        <h3>Quality Sign-Off</h3>
+        <p>Before we call a job done, we do a thorough walkthrough with you. Every door, drawer, seam, and finish is inspected until you're 100% satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNS -->
+<section id="signs">
+  <div class="signs-inner">
+    <div class="signs-text">
+      <span class="sec-tag">Time For An Upgrade?</span>
+      <h2>Signs It's Time To Remodel Your Kitchen</h2>
+      <p>Kitchens take more daily abuse than any other room in the house. If yours is showing its age, it may be time to talk to us about what's possible.</p>
+      <div class="signs-list">
+        <div class="signs-item">Cabinets that are cracked, warped, or impossible to close</div>
+        <div class="signs-item">Countertops that are stained, chipped, or outdated</div>
+        <div class="signs-item">A layout that makes cooking feel cramped and frustrating</div>
+        <div class="signs-item">Outdated flooring that's hard to clean or showing wear</div>
+        <div class="signs-item">Inadequate lighting that makes prep work difficult</div>
+        <div class="signs-item">Planning to sell — kitchens sell homes</div>
+      </div>
+      <a href="#footer-cta" class="btn btn-blue">Schedule a Free Consultation</a>
+    </div>
+    <div class="signs-img">
+      <img src="wmremove-transformed (6).png" alt="Kitchen ready for remodeling">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-header">
+      <span class="sec-tag">Happy Homeowners</span>
+      <h2>What Our Customers Say<br>About Us</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"RC completely gutted and rebuilt our kitchen from scratch. The cabinets, the quartz countertops, the tile backsplash — everything is perfect. They finished on time and exactly on budget. We couldn't be happier."</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">TM</div>
+          <div>
+            <div class="tcard-name">Tom Marchetti</div>
+            <div class="tcard-loc">Morristown, NJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"I was nervous about a full renovation but RC made it easy. They handled everything — permits, plumbing, electrical, the works. The finished kitchen looks like something out of a magazine. Absolutely love it."</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">LA</div>
+          <div>
+            <div class="tcard-name">Linda Alvarez</div>
+            <div class="tcard-loc">Chatham, NJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-text">"We updated our kitchen before putting the house on the market. RC's work was phenomenal — our realtor said it was the biggest reason we got multiple offers over asking price. Worth every penny."</p>
+        <div class="tcard-footer">
+          <div class="tcard-avatar">JW</div>
+          <div>
+            <div class="tcard-name">James Wu</div>
+            <div class="tcard-loc">Florham Park, NJ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="sec-tag">Common Questions</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How long does a kitchen remodel take?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">It depends on the scope. A cosmetic refresh (new countertops, backsplash, and hardware) can take 1–2 weeks. A full gut renovation typically takes 4–8 weeks from demo to completion. We give you a detailed timeline at the start so you can plan accordingly.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do I need permits for a kitchen remodel?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">It depends on the work. Cosmetic updates typically don't require permits. But if we're moving walls, relocating plumbing, or upgrading electrical panels, permits are required. We handle all permitting as part of the project — you don't have to worry about it.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can I use my kitchen during the remodel?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">During a full gut renovation, the kitchen will be out of service. We recommend setting up a temporary kitchen (a microwave, mini fridge, and electric griddle go a long way). For partial remodels, we phase the work to minimize downtime as much as possible.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What countertop material do you recommend?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Quartz is our most popular choice — it's durable, non-porous, low-maintenance, and available in hundreds of styles. Granite is beautiful and one-of-a-kind but requires periodic sealing. Marble is stunning but better for lower-traffic areas. We'll help you choose what fits your lifestyle and budget.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How much does a kitchen remodel cost?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Costs vary widely based on size, materials, and scope. A basic refresh starts around $10,000–$20,000. Mid-range full remodels typically run $25,000–$50,000. High-end custom kitchens can exceed that. We provide a detailed, itemized quote after your free consultation so there are no surprises.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section id="footer-cta">
+  <div class="fcta-bg">
+    <img src="Kitchen.jpeg" alt="Kitchen remodeling project">
+  </div>
+  <div class="fcta-content container">
+    <div>
+      <span class="sec-tag" style="color:rgba(255,255,255,.6)">Get Your Free Quote</span>
+      <h2>Ready To Transform<br>Your Kitchen?</h2>
+      <p>No pressure. No obligation. Just honest pricing from Morris County's most trusted home improvement team.</p>
+    </div>
+    <div class="fcta-right">
+      <a href="mailto:RC.HIC@HOTMAIL.COM" class="btn btn-blue">Get a Quote Online</a>
+      <a href="tel:9738764805" class="btn btn-outline-white" style="display:flex;align-items:center;gap:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        (973) 876-4805
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="brand_assets/829BCAD7-C695-4E1D-BFAF-261A61C3C650 (1).png" alt="RC Home Improvement">
+        <p>Morris County's trusted home improvement contractor. Licensed, insured, and committed to exceptional craftsmanship on every project.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="fsoc" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="siding.html">Siding</a></li>
+          <li><a href="windows-doors.html">Windows &amp; Doors</a></li>
+          <li><a href="walls-spackle.html">Walls &amp; Spackle</a></li>
+          <li><a href="kitchen-remodeling.html">Kitchen Remodeling</a></li>
+          <li><a href="index.html#services">Bathroom Remodeling</a></li>
+          <li><a href="index.html#services">Flooring &amp; Painting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="index.html#why">About Us</a></li>
+          <li><a href="index.html#gallery">Our Work</a></li>
+          <li><a href="index.html#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#footer-cta">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:9738764805" style="color:rgba(255,255,255,.42);text-decoration:none">(973) 876-4805</a></span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:RC.HIC@HOTMAIL.COM" style="color:rgba(255,255,255,.42);text-decoration:none">RC.HIC@HOTMAIL.COM</a></span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Morris County, NJ</span></li>
+          <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat: 7AM – 6PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 RC Home Improvement Contractors. All rights reserved.</p>
+      <p>Licensed &amp; Insured &middot; Morris County, NJ</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);
+},{passive:true});
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+(function(){
+  var queue=[];
+  ['.why-img','.why-text','.services-header','.service-card','.service-item','.services-col-header','.feature-header','.feature-card','.signs-text','.signs-img','.testi-header','.tcard','.faq-header','.faq-item'].forEach(function(s){
+    document.querySelectorAll(s).forEach(function(el,i){
+      if(/card|item|tcard|faq/.test(s))el.style.transitionDelay=(i%3*0.13)+'s';
+      el.classList.add('_reveal');
+      queue.push(el);
+    });
+  });
+  function reveal(){
+    queue=queue.filter(function(el){
+      if(el.getBoundingClientRect().top<window.innerHeight-60){
+        el.classList.add('_revealed');
+        return false;
+      }
+      return true;
+    });
+  }
+  window.addEventListener('scroll',reveal,{passive:true});
+  requestAnimationFrame(function(){requestAnimationFrame(reveal);});
+})();
+</script>
+</body>
+</html>
